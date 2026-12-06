@@ -17,6 +17,7 @@ const Portfolio = dynamic(() => import("@/components/sections/Portfolio"));
 const Testimonials = dynamic(() => import("@/components/sections/Testimonials"));
 const Team = dynamic(() => import("@/components/sections/Team"));
 const Contact = dynamic(() => import("@/components/sections/Contact"));
+const CtaBand = dynamic(() => import("@/components/sections/CtaBand"));
 const HomeFaq = dynamic(() => import("@/components/sections/HomeFaq"));
 
 export default function Home() {
@@ -67,6 +68,12 @@ export default function Home() {
 
         <SectionReveal delay={0} amount={0.06} yOffset={28}>
           <Team />
+        </SectionReveal>
+
+        <SectionDivider />
+
+        <SectionReveal delay={0} amount={0.2} yOffset={16}>
+          <CtaBand />
         </SectionReveal>
 
         <SectionDivider />

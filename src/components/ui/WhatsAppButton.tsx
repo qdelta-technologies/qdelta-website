@@ -3,7 +3,7 @@ import Link from "next/link";
 const WHATSAPP_PHONE = "917815895689";
 const PREFILLED_MESSAGE =
   "Hi QDelta, I would like to inquire about your services and get more information.";
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
   PREFILLED_MESSAGE
 )}`;
 

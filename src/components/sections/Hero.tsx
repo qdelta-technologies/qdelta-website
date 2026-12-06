@@ -10,7 +10,7 @@ import HeroTypewriterHeadline from "@/components/sections/HeroTypewriterHeadline
 
 /** True facts shown under the hero buttons. Change a number here only when it changes in real life. */
 const HERO_FACTS = [
-  { strong: "5", label: "live client projects" },
+  { strong: "5", label: "live projects" },
   { strong: "India + USA", label: "clients" },
   { strong: "30 days", label: "free support after launch" },
   { strong: "MSME", label: "registered" },
