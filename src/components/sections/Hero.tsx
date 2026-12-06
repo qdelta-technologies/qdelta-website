@@ -8,6 +8,14 @@ import PlanetSurfaceRevolution from "@/components/ui/PlanetSurfaceRevolution";
 import ChamferButton from "@/components/ui/ChamferButton";
 import HeroTypewriterHeadline from "@/components/sections/HeroTypewriterHeadline";
 
+/** True facts shown under the hero buttons. Change a number here only when it changes in real life. */
+const HERO_FACTS = [
+  { strong: "5", label: "live client projects" },
+  { strong: "India + USA", label: "clients" },
+  { strong: "30 days", label: "free support after launch" },
+  { strong: "MSME", label: "registered" },
+];
+
 export default function Hero() {
   const heroSectionRef = useRef<HTMLElement>(null);
   const heroBgRef = useRef<HTMLDivElement>(null);
@@ -288,6 +296,24 @@ export default function Hero() {
             <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </ChamferButton>
         </motion.div>
+
+        {/* Proof strip: short true facts under the buttons, so a new visitor sees quickly that the business is real */}
+        <motion.ul
+          aria-label="About QDelta"
+          initial={{ opacity: 0, y: 10 }}
+          animate={isTypingDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+          transition={{ duration: 0.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-5 sm:mt-6 flex max-w-2xl flex-wrap items-center justify-center gap-2 font-epilogue"
+        >
+          {HERO_FACTS.map((fact) => (
+            <li
+              key={fact.label}
+              className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11.5px] leading-none text-zinc-300 backdrop-blur-sm sm:px-3.5 sm:text-[12.5px]"
+            >
+              <strong className="font-semibold text-[#FAB406]">{fact.strong}</strong> {fact.label}
+            </li>
+          ))}
+        </motion.ul>
       </div>
     </section>
   );
