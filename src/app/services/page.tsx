@@ -7,9 +7,9 @@ import JsonLd from "@/components/seo/JsonLd";
 import { SERVICE_PAGES, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Our Services - AI-Powered Web Design, Development & Automation",
+  title: "Web Design & AI Chatbot Services in India",
   description:
-    "QDelta Technologies services: high-converting landing pages, premium websites, e-commerce stores, web apps, AI chatbots and business automation — powered by AI and built for growth.",
+    "QDelta services in India: high-converting landing pages, business websites, e-commerce stores, web apps, AI chatbots and business automation.",
   alternates: { canonical: "/services" },
   openGraph: {
     type: "website",
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     description:
       "High-converting landing pages, premium websites, e-commerce, web apps, AI chatbots and business automation.",
     locale: "en_IN",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "QDelta Technologies - website design, AI chatbots and automation" }],
   },
 };
 

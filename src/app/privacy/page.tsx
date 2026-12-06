@@ -5,9 +5,9 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | QDelta Technologies",
+  title: "Privacy Policy",
   alternates: { canonical: "/privacy" },
-  description: "Privacy Policy and client data protection practices of QDelta Technologies.",
+  description: "How QDelta Technologies collects, uses and protects the personal information you share through our website and services.",
 };
 
 export default function PrivacyPage() {

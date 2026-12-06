@@ -5,7 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | QDelta Technologies",
+  title: "Terms & Conditions",
   alternates: { canonical: "/terms" },
   description: "Terms and Conditions for digital agency design, development, and engineering services provided by QDelta.",
 };
