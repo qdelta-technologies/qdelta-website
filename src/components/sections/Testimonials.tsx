@@ -41,13 +41,6 @@ const TESTIMONIALS: TestimonialItem[] = [
     name: "SLN Transportation LLC",
     role: "Student Transportation Services, Chicago, USA",
   },
-  {
-    id: "pretty-good-pdf",
-    quote:
-      "The QDelta team engineered our PDF web app to run neat, fast, and completely smooth in the browser. Their post-launch support has been top-tier, and they even guided us in building custom internal tools to manage our daily workflows.",
-    name: "Pretty Good PDF",
-    role: "Web Application & Productivity Tools",
-  },
 ];
 
 function Stars() {

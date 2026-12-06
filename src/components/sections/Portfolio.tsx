@@ -15,6 +15,8 @@ interface ProjectItem {
   oneLiner: string;
   image: string;
   link: string;
+  /** True for products QDelta built and runs itself (not client work) */
+  ownProduct?: boolean;
   /** Exactly 4 tags per project */
   highlights: string[];
   theme: {
@@ -101,26 +103,39 @@ const ARCHIVE_PROJECTS: ProjectItem[] = [
     theme: LIGHT_THEME,
   },
   {
-    id: "prettygoodpdf",
-    indexNumber: "04",
-    name: "Pretty Good PDF",
-    oneLiner:
-      "A clean, user-friendly web application offering free PDF tools for students and professionals, with a focus on simplicity and privacy.",
-    image: "/images/projects/prettygoodpdf.webp",
-    link: "https://www.prettygoodpdf.site/",
-    highlights: ["Web Application", "PDF Tools", "User-Friendly UI", "Browser-Based Processing"],
-    theme: GOLD_THEME,
-  },
-  {
     id: "wtsnova",
-    indexNumber: "05",
+    indexNumber: "04",
     name: "WTS Nova",
     oneLiner:
       "A modern, professional website showcasing WTS Nova's social media management and marketing services, with engaging visuals, clear messaging, and a seamless way for businesses to connect.",
     image: "/images/projects/wts-nova.jpg",
     link: "https://www.wtsnova.com/",
     highlights: ["Agency Website", "Modern UI/UX", "Service Showcase", "Enquiry Experience"],
+    theme: GOLD_THEME,
+  },
+  {
+    id: "prettygoodpdf",
+    indexNumber: "05",
+    name: "Pretty Good PDF",
+    ownProduct: true,
+    oneLiner:
+      "Our own free PDF toolkit for students and professionals. Everything runs in the browser, so files stay on your device, with a focus on simplicity and privacy.",
+    image: "/images/projects/prettygoodpdf.webp",
+    link: "https://www.prettygoodpdf.site/",
+    highlights: ["Web Application", "PDF Tools", "User-Friendly UI", "Browser-Based Processing"],
     theme: LIGHT_THEME,
+  },
+  {
+    id: "webtoolsfinder",
+    indexNumber: "06",
+    name: "Web Tools Finder",
+    ownProduct: true,
+    oneLiner:
+      "Our own directory of handpicked tools, communities, digital products and services for designers, developers and freelancers, organised so you can find the right one fast.",
+    image: "/images/projects/webtoolsfinder.webp",
+    link: "https://www.webtoolsfinder.com/",
+    highlights: ["Directory Platform", "Search & Filters", "Next.js", "Built & Run by QDelta"],
+    theme: GOLD_THEME,
   },
 ];
 
@@ -143,7 +158,7 @@ function ArchiveFolder({
   const scale = useTransform(progress, [startRange, 1], [1, targetScale]);
 
   // Tab offset: Folder 0 is at 0px, subsequent folders stagger horizontally on desktop
-  const desktopOffset = index * 170;
+  const desktopOffset = (index % 5) * 170; // wraps so six tabs never run past the card
 
   return (
     <div
@@ -284,6 +299,12 @@ function ArchiveFolder({
             {/* LEFT COLUMN: EDITORIAL CONTENT                       */}
             {/* ==================================================== */}
             <div className="lg:col-span-6 flex flex-col justify-center p-4 sm:p-6 md:p-7 lg:p-8 xl:p-9">
+
+              {project.ownProduct && (
+                <span className={`mb-2 inline-flex w-fit items-center rounded-full border px-2.5 py-0.5 font-epilogue text-[10px] font-bold uppercase tracking-[0.14em] ${project.theme.tagBg} ${project.theme.tagBorder} ${project.theme.tagText}`}>
+                  Our product
+                </span>
+              )}
 
               {/* Project Title */}
               <h3
@@ -441,6 +462,19 @@ export default function Portfolio() {
             progress={scrollYProgress}
           />
         ))}
+      </div>
+
+      {/* Full portfolio lives on its own site */}
+      <div className="relative z-10 mt-8 flex justify-center px-4">
+        <a
+          href="https://work.qdelta.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group/all inline-flex items-center gap-2 rounded-full border border-[#FAB406]/40 bg-[#FAB406]/10 px-5 py-2.5 font-epilogue text-xs font-bold uppercase tracking-[0.16em] text-[#FAB406] transition-colors hover:bg-[#FAB406]/20"
+        >
+          See all our work
+          <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.5] transition-transform group-hover/all:translate-x-0.5 group-hover/all:-translate-y-0.5" />
+        </a>
       </div>
     </section>
   );

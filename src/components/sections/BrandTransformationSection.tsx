@@ -81,14 +81,6 @@ const CLIENT_LOGOS = [
     className: "h-7 sm:h-8 md:h-9 w-auto max-w-[120px] sm:max-w-[140px]",
   },
   {
-    key: "prettygoodpdf",
-    label: "Pretty Good PDF",
-    src: "/images/clients/prettygoodpdf-silver.png",
-    width: 904,
-    height: 197,
-    className: "h-5 sm:h-6 md:h-7 w-auto max-w-[150px] sm:max-w-[170px]",
-  },
-  {
     key: "slntransportation",
     label: "SLN Transportation",
     src: "/images/clients/slntransportation-silver.png",
