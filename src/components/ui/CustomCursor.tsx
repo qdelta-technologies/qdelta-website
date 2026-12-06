@@ -39,6 +39,7 @@ export default function CustomCursor() {
     let hoverRafId = 0;
     let pendingHoverX = 0;
     let pendingHoverY = 0;
+    let hasPointer = false;
     const interactiveSelector =
       'a, button, input, textarea, select, [role="button"], .cursor-pointer, [data-cursor-interactive], label';
 
@@ -60,6 +61,7 @@ export default function CustomCursor() {
     const syncHoverState = (clientX: number, clientY: number) => {
       pendingHoverX = clientX;
       pendingHoverY = clientY;
+      hasPointer = true;
       if (!hoverRafId) {
         hoverRafId = requestAnimationFrame(doHoverCheck);
       }
@@ -87,6 +89,11 @@ export default function CustomCursor() {
       syncHoverState(e.clientX, e.clientY);
     };
 
+    // The page can move under a still mouse (wheel scroll, a card flipping): re-check what is under the star.
+    const recheckHover = () => {
+      if (hasPointer && isVisible && !hoverRafId) hoverRafId = requestAnimationFrame(doHoverCheck);
+    };
+
     const onMouseDown = () => {
       star.classList.add("cursor-clicking");
     };
@@ -112,6 +119,8 @@ export default function CustomCursor() {
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("mousemove", onMouseMove, { passive: true });
+    window.addEventListener("scroll", recheckHover, { passive: true, capture: true });
+    window.addEventListener("transitionend", recheckHover, { passive: true, capture: true });
     window.addEventListener("mousedown", onMouseDown, { passive: true });
     window.addEventListener("mouseup", onMouseUp, { passive: true });
     document.addEventListener("mouseleave", onMouseLeave);
@@ -121,6 +130,8 @@ export default function CustomCursor() {
       if (hoverRafId) cancelAnimationFrame(hoverRafId);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("scroll", recheckHover, { capture: true });
+      window.removeEventListener("transitionend", recheckHover, { capture: true });
       window.removeEventListener("mousedown", onMouseDown);
       window.removeEventListener("mouseup", onMouseUp);
       document.removeEventListener("mouseleave", onMouseLeave);
@@ -141,7 +152,7 @@ export default function CustomCursor() {
       <div className="relative -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
         <div
           ref={starRef}
-          className="cursor-star-inner relative flex items-center justify-center transition-all duration-200 ease-out scale-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] drop-shadow-[0_0_4px_rgba(250, 180, 6,0.35)]"
+          className="cursor-star-inner relative flex items-center justify-center transition-all duration-200 ease-out scale-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] drop-shadow-[0_0_4px_rgba(250,180,6,0.35)]"
         >
           {/* Crisp 3D Faceted 4-Pointed Golden Ninja Star */}
           <svg
