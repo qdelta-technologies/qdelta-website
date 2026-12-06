@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Our Services | QDelta - Digital Solutions",
     description:
       "High-converting landing pages, premium websites, e-commerce, web apps, AI chatbots and business automation.",
-    locale: "en_US",
+    locale: "en_IN",
   },
 };
 

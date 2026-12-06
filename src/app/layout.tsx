@@ -121,7 +121,7 @@ export const metadata: Metadata = {
     siteName: "QDelta Technologies",
     title: "Website Design & AI Chatbot Company in India | QDelta",
     description: META_DESCRIPTION,
-    locale: "en_US",
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
@@ -172,6 +172,13 @@ export default function RootLayout({
                   url: SITE_URL,
                   logo: `${SITE_URL}/images/qdelta-icon.png`,
                   email: "qdelta.in@gmail.com",
+                  contactPoint: {
+                    "@type": "ContactPoint",
+                    contactType: "customer support",
+                    email: "qdelta.in@gmail.com",
+                    areaServed: "IN",
+                    availableLanguage: "English",
+                  },
                   description: SITE_DESCRIPTION,
                   foundingDate: "2025",
                   address: {

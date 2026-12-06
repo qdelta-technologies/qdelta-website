@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "QDelta Technologies",
       title: page.metaTitle,
       description: page.metaDescription,
-      locale: "en_US",
+      locale: "en_IN",
     },
     twitter: { card: "summary_large_image", title: page.metaTitle, description: page.metaDescription },
   };
