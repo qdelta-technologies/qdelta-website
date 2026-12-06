@@ -55,9 +55,9 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "high-converting-landing-pages",
     label: "High-Converting Landing Pages",
-    metaTitle: "High-Converting Landing Page Design - QDelta",
+    metaTitle: "Landing Page Design for Businesses in India",
     metaDescription:
-      "QDelta designs and builds high-converting landing pages: one clear offer, fast loading, mobile-first, built to turn visitors into enquiries, bookings and sales.",
+      "QDelta designs and builds high-converting landing pages for businesses in India: one clear offer, fast loading, mobile-first, built to bring enquiries and sales.",
     h1: "High-Converting Landing Page Design",
     lead: "A landing page has one job: get the right visitor to take one action. We design and build landing pages around your offer so more of your traffic turns into enquiries, bookings or sales.",
     keywords: [
@@ -125,9 +125,9 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "business-website-design",
     label: "Business Website Design",
-    metaTitle: "Business Website Design & Development - QDelta",
+    metaTitle: "Business Website Design & Development in India",
     metaDescription:
-      "Custom business website design and development by QDelta: premium, fast, mobile-first websites built to explain what you do and bring in enquiries.",
+      "Custom business website design and development in India by QDelta: premium, fast, mobile-first websites that explain what you do and bring in enquiries.",
     h1: "Business Website Design and Development",
     lead: "Your website is often the first thing a customer sees. We design and build business websites that explain what you do clearly, look credible, load fast and make it easy to get in touch.",
     keywords: [
@@ -195,9 +195,9 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "portfolio-and-author-websites",
     label: "Portfolio & Author Websites",
-    metaTitle: "Portfolio & Author Website Design - QDelta",
+    metaTitle: "Author & Portfolio Website Design in India",
     metaDescription:
-      "Portfolio and author website design by QDelta: elegant, fast websites for writers, artists, creators and professionals to showcase work and get discovered.",
+      "Author and portfolio website design in India by QDelta: elegant, fast websites for writers, artists and creators to showcase their work and get discovered.",
     h1: "Portfolio and Author Website Design",
     lead: "Your work deserves a home that shows it properly. We design portfolio and author websites for writers, artists, designers and professionals who want to be found, remembered and contacted.",
     keywords: [
@@ -265,9 +265,9 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "ecommerce-website-design",
     label: "E-commerce Website Design",
-    metaTitle: "E-commerce Website Design & Online Stores - QDelta",
+    metaTitle: "E-commerce Website Design in India",
     metaDescription:
-      "QDelta builds premium e-commerce websites and online stores: beautiful product pages, smooth checkout and a fast, mobile-first shopping experience.",
+      "QDelta builds premium e-commerce websites and online stores in India: beautiful product pages, smooth checkout and a fast, mobile-first shopping experience.",
     h1: "E-commerce Website and Online Store Design",
     lead: "An online store should make products look good and buying feel easy. We design and build e-commerce websites that guide shoppers smoothly from discovery to checkout.",
     keywords: [
@@ -335,9 +335,9 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "web-app-development",
     label: "Web & App Development",
-    metaTitle: "Full Stack Web App & MVP Development - QDelta",
+    metaTitle: "Web App & MVP Development in India",
     metaDescription:
-      "QDelta builds custom web applications, dashboards and MVPs: full stack development with Next.js, shaped around your business requirements and users.",
+      "QDelta builds custom web apps, dashboards and MVPs in India: full stack development with Next.js, shaped around your business and your users.",
     h1: "Full Stack Web App and MVP Development",
     lead: "When a website is not enough, we build the product behind it. QDelta develops custom web applications, dashboards and MVPs around your business requirements and your users' needs.",
     keywords: [
@@ -405,9 +405,9 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "ai-chatbot-for-business",
     label: "AI Chatbots & Automation",
-    metaTitle: "AI Chatbots & Business Automation - QDelta",
+    metaTitle: "AI Chatbot for Business in India",
     metaDescription:
-      "QDelta builds practical AI chatbots and workflow automations for businesses: answer customer questions, capture leads and cut repetitive work.",
+      "QDelta builds practical AI chatbots and WhatsApp and workflow automation for businesses in India: answer customer questions, capture leads and cut repetitive work.",
     h1: "AI Chatbots and Business Automation",
     lead: "We build practical AI tools that save your team time and help customers get answers faster: chatbots for your website and automations for the repetitive work.",
     keywords: [
