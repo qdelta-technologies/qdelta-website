@@ -325,7 +325,7 @@ export default function BrandTransformationSection() {
             >
               <video
                 ref={videoRef}
-                src={wantVideo ? "/section-video-3d-muted.mp4" : undefined}
+                src={wantVideo ? "/section-video-3d-web.mp4" : undefined}
                 poster="/section-video-poster.jpg"
                 muted
                 loop
@@ -445,6 +445,7 @@ export default function BrandTransformationSection() {
                       alt={logo.label}
                       width={logo.width}
                       height={logo.height}
+                      sizes="190px"
                       className={`${logo.className} object-contain transition-all`}
                     />
                   </div>
@@ -551,6 +552,7 @@ export default function BrandTransformationSection() {
                     alt={logo.label}
                     width={logo.width}
                     height={logo.height}
+                    sizes="190px"
                     className={`${logo.className} object-contain`}
                   />
                 </div>
