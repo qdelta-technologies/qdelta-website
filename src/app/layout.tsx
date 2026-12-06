@@ -171,11 +171,11 @@ export default function RootLayout({
                   alternateName: "QDelta",
                   url: SITE_URL,
                   logo: `${SITE_URL}/images/qdelta-icon.png`,
-                  email: "qdelta.in@gmail.com",
+                  email: "hello@qdelta.in",
                   contactPoint: {
                     "@type": "ContactPoint",
                     contactType: "customer support",
-                    email: "qdelta.in@gmail.com",
+                    email: "hello@qdelta.in",
                     areaServed: "IN",
                     availableLanguage: "English",
                   },

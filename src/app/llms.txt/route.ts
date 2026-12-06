@@ -19,7 +19,7 @@ export function GET() {
     `- [Terms](${SITE_URL}/terms)`,
     "",
     "## Contact",
-    "- Email: qdelta.in@gmail.com",
+    "- Email: hello@qdelta.in",
     `- Website: ${SITE_URL}`,
     "",
   ];
