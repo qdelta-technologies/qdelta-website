@@ -148,7 +148,7 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   // Proves to Bing Webmaster Tools that this site is ours. Keep it: removing it un-verifies the site.
-  verification: { other: { "msvalidate.01": "2F66BCE40A3EC72D2DE6950A228A680E" } },
+  verification: { other: { "msvalidate.01": "D0584DB0A1D6DADE6811C706A01F54A7" } },
   category: "technology",
 };
 
