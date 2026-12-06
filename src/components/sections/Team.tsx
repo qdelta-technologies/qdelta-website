@@ -190,14 +190,10 @@ function MobileTeamCard({ member }: { member: TeamMember }) {
 
 export default function Team() {
   const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
-  const [hoveredCard, setHoveredCard] = useState<string | null>(null);
 
-  const handleCardClick = (id: string) => {
-    setFlippedCards((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
-  };
+  // One state per card. A mouse flips it on hover; a tap, click or Enter/Space toggles it.
+  const setFlipped = (id: string, value: boolean) => setFlippedCards((prev) => (prev[id] === value ? prev : { ...prev, [id]: value }));
+  const toggleFlipped = (id: string) => setFlippedCards((prev) => ({ ...prev, [id]: !prev[id] }));
 
   return (
     <section
@@ -249,19 +245,30 @@ export default function Team() {
         {/* ======================================================= */}
         <div className="hidden md:grid md:grid-cols-3 gap-6 sm:gap-7 w-full items-stretch">
           {TEAM_MEMBERS.map((member, idx) => {
-            const isFlipped = Boolean(flippedCards[member.id] || hoveredCard === member.id);
+            const isFlipped = Boolean(flippedCards[member.id]);
 
             return (
               <div
                 key={member.id}
-                className="relative w-full h-[400px] sm:h-[420px] md:h-[430px] [perspective:1400px] select-none cursor-pointer group"
-                onClick={() => handleCardClick(member.id)}
-                onMouseEnter={() => setHoveredCard(member.id)}
-                onMouseLeave={() => setHoveredCard(null)}
+                className="relative w-full h-[400px] sm:h-[420px] md:h-[430px] [perspective:1400px] select-none cursor-pointer group rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAB406]"
+                role="button"
+                tabIndex={0}
+                aria-pressed={isFlipped}
+                aria-label={`${member.name}, ${member.subtitle}. ${isFlipped ? "Show photo" : "Show details"}`}
+                onClick={() => toggleFlipped(member.id)}
+                onKeyDown={(e) => {
+                  if (e.target !== e.currentTarget) return;
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    toggleFlipped(member.id);
+                  }
+                }}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setFlipped(member.id, true)}
+                onPointerLeave={(e) => e.pointerType === "mouse" && setFlipped(member.id, false)}
               >
                 {/* 3D Flipping Card Container */}
                 <div
-                  className="relative w-full h-full duration-700 [transform-style:preserve-3d] transition-transform ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  className="relative w-full h-full duration-[600ms] motion-reduce:duration-0 [transform-style:preserve-3d] transition-transform ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
                   style={{
                     transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
                   }}
@@ -269,7 +276,7 @@ export default function Team() {
                   {/* =================================================== */}
                   {/* CARD FRONT FACE                                     */}
                   {/* =================================================== */}
-                  <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(0deg)] rounded-xl overflow-hidden border-t border-l border-r border-white/[0.12] border-b-[4px] border-b-[#B87700]/70 hover:border-b-[#B87700] hover:border-[#FAB406]/45 bg-[#0B0E12]/90 backdrop-blur-md shadow-[0_22px_50px_-10px_rgba(0,0,0,0.85),0_10px_20px_-5px_rgba(0,0,0,0.5),inset_0_1.5px_0_rgba(255,255,255,0.12)] flex flex-col justify-end transition-all duration-300">
+                  <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(0deg)] rounded-xl overflow-hidden border-t border-l border-r border-white/[0.12] border-b-[4px] border-b-[#B87700]/70 hover:border-b-[#B87700] hover:border-[#FAB406]/45 bg-[#0B0E12] shadow-[0_22px_50px_-10px_rgba(0,0,0,0.85),0_10px_20px_-5px_rgba(0,0,0,0.5),inset_0_1.5px_0_rgba(255,255,255,0.12)] flex flex-col justify-end">
 
                     {/* Crisp Golden Top Accent Hairline */}
                     <div className="pointer-events-none absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-[#FAB406]/75 to-transparent z-20" />
@@ -280,22 +287,22 @@ export default function Team() {
                         src={member.image}
                         alt={`${member.name} — ${member.subtitle}`}
                         fill
-                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                        sizes="(max-width: 768px) 100vw, 380px"
+                        className="object-cover object-top"
+                        sizes="(min-width: 1280px) 400px, 33vw"
                         priority={false}
                       />
                     </div>
 
                     {/* Top Flip Indicator Badge (Clean, No Numbering) */}
                     <div className="absolute top-4 right-4 z-10">
-                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B0E12]/80 backdrop-blur-md border border-white/10 text-[10px] font-epilogue text-zinc-300 shadow-sm opacity-90 group-hover:opacity-100 transition-opacity">
+                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B0E12]/90 border border-white/10 text-[10px] font-epilogue text-zinc-300 shadow-sm opacity-90 group-hover:opacity-100 transition-opacity">
                         <RefreshCw className="w-3 h-3 text-[#FAB406]" />
                         <span className="font-medium">Flip</span>
                       </div>
                     </div>
 
                     {/* Dedicated Clean Bottom Info Bar */}
-                    <div className="relative z-10 w-full bg-[#0B0E12]/95 backdrop-blur-md border-t border-[#FAB406] px-4.5 sm:px-5 py-3.5 sm:py-4">
+                    <div className="relative z-10 w-full bg-[#0B0E12] border-t border-[#FAB406] px-4.5 sm:px-5 py-3.5 sm:py-4">
                       <div className="relative z-10 flex items-center justify-between gap-3">
                         {/* Left: Name */}
                         <h3 className="font-excon text-xl sm:text-[1.4rem] font-bold text-white tracking-tight leading-none shrink-0">
@@ -317,23 +324,13 @@ export default function Team() {
                   {/* =================================================== */}
                   {/* CARD BACK FACE (DARK TRANSLUCENT GRAIN / SANDSTONE) */}
                   {/* =================================================== */}
-                  <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-xl overflow-hidden border-t border-l border-r border-white/[0.12] border-b-[4px] border-b-[#B87700]/80 bg-[#0B0E14]/95 backdrop-blur-xl shadow-[0_24px_50px_-12px_rgba(0,0,0,0.85),0_10px_20px_-5px_rgba(0,0,0,0.5),inset_0_1.5px_0_rgba(255,255,255,0.12)] px-5 py-4 sm:px-6 sm:py-4.5 flex flex-col justify-between transition-all duration-300 text-white">
+                  <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-xl overflow-hidden border-t border-l border-r border-white/[0.12] border-b-[4px] border-b-[#B87700]/80 bg-[#0B0E14] shadow-[0_24px_50px_-12px_rgba(0,0,0,0.85),0_10px_20px_-5px_rgba(0,0,0,0.5),inset_0_1.5px_0_rgba(255,255,255,0.12)] px-5 py-4 sm:px-6 sm:py-4.5 flex flex-col justify-between text-white">
 
-                    {/* Authentic Sandstone / Sandpaper Grain Texture (tactile depth) */}
+                    {/* Fine grain (one light layer, no blend mode, so the flip stays smooth) */}
                     <div
-                      className="pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay z-0"
+                      className="pointer-events-none absolute inset-0 opacity-[0.05] z-0"
                       style={{
-                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='sandstone-noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23sandstone-noise)'/%3E%3C/svg%3E")`,
-                        backgroundRepeat: "repeat",
-                        backgroundSize: "180px 180px",
-                      }}
-                      aria-hidden
-                    />
-                    <div
-                      className="pointer-events-none absolute inset-0 opacity-[0.035] mix-blend-screen z-0"
-                      style={{
-                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='sandstone-noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23sandstone-noise)'/%3E%3C/svg%3E")`,
-                        backgroundRepeat: "repeat",
+                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
                         backgroundSize: "180px 180px",
                       }}
                       aria-hidden
