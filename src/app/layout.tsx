@@ -81,13 +81,16 @@ const SITE_URL = "https://www.qdelta.in";
 const SITE_DESCRIPTION =
   "QDelta Technologies is a digital solutions company specialising in web design, custom web & app development, AI chatbots, business automation and high-converting digital experiences for brands and businesses worldwide.";
 
+const META_DESCRIPTION =
+  "QDelta designs and builds fast, high-converting websites, landing pages and AI chatbots for businesses across India and worldwide.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "QDelta - Digital Solutions | Web Development",
+    default: "Website Design & AI Chatbot Company in India | QDelta",
     template: "%s | QDelta Technologies",
   },
-  description: SITE_DESCRIPTION,
+  description: META_DESCRIPTION,
   applicationName: "QDelta Technologies",
   keywords: [
     "QDelta",
@@ -116,15 +119,15 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "QDelta Technologies",
-    title: "QDelta - Digital Solutions | Web Development",
-    description: SITE_DESCRIPTION,
+    title: "Website Design & AI Chatbot Company in India | QDelta",
+    description: META_DESCRIPTION,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     site: "@qdelta_agency",
-    title: "QDelta - Digital Solutions | Web Development",
-    description: SITE_DESCRIPTION,
+    title: "Website Design & AI Chatbot Company in India | QDelta",
+    description: META_DESCRIPTION,
   },
   robots: {
     index: true,
@@ -171,6 +174,14 @@ export default function RootLayout({
                   email: "qdelta.in@gmail.com",
                   description: SITE_DESCRIPTION,
                   foundingDate: "2025",
+                  address: {
+                    "@type": "PostalAddress",
+                    streetAddress: "1-18-AS0005, Ashok Nagar",
+                    addressLocality: "Miryalguda",
+                    addressRegion: "Telangana",
+                    postalCode: "508207",
+                    addressCountry: "IN",
+                  },
                   knowsAbout: [
                     "Artificial Intelligence",
                     "Web Design",
@@ -204,7 +215,7 @@ export default function RootLayout({
                   image: `${SITE_URL}/images/qdelta-landscape.jpg`,
                   description: SITE_DESCRIPTION,
                   parent: { "@id": `${SITE_URL}/#organization` },
-                  areaServed: "Worldwide",
+                  areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
                   serviceType: "AI Solutions, Web Design & Development, Business Automation",
                   makesOffer: [
                     {
